@@ -1405,6 +1405,10 @@ impl ProjectSearchView {
         if let Some(index) = self.active_match_index {
             let match_ranges = self.entity.read(cx).match_ranges.clone();
 
+            if match_ranges.is_empty() {
+                return;
+            }
+
             if !EditorSettings::get_global(cx).search_wrap
                 && ((direction == Direction::Next && index + 1 >= match_ranges.len())
                     || (direction == Direction::Prev && index == 0))

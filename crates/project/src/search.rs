@@ -463,10 +463,20 @@ impl SearchQuery {
                             .reversed_chars_at(mat.start())
                             .next()
                             .map(|c| classifier.kind(c));
-                        let start_kind =
-                            classifier.kind(rope.chars_at(mat.start()).next().unwrap());
-                        let end_kind =
-                            classifier.kind(rope.reversed_chars_at(mat.end()).next().unwrap());
+                        let Some(start_kind) = rope
+                            .chars_at(mat.start())
+                            .next()
+                            .map(|c| classifier.kind(c))
+                        else {
+                            continue;
+                        };
+                        let Some(end_kind) = rope
+                            .reversed_chars_at(mat.end())
+                            .next()
+                            .map(|c| classifier.kind(c))
+                        else {
+                            continue;
+                        };
                         let next_kind = rope.chars_at(mat.end()).next().map(|c| classifier.kind(c));
                         if (Some(start_kind) == prev_kind && start_kind == CharKind::Word)
                             || (Some(end_kind) == next_kind && end_kind == CharKind::Word)
